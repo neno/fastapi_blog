@@ -1,5 +1,7 @@
 from fastapi import FastAPI
 
+from schemas import PostResponse
+
 app = FastAPI()
 
 posts: list[dict] = [
@@ -29,6 +31,6 @@ def home():
     }
 
 
-@app.get("/api/posts")
+@app.get("/api/posts", response_model=list[PostResponse])
 def get_posts():
     return posts
